@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IdeaVault · 灵感速记</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- 登录/注册 -->
+    <div id="auth-view" class="auth-wrap">
+      <div class="auth-card">
+        <div class="brand">
+          <div class="brand-mark">✦</div>
+          <h1>IdeaVault</h1>
+          <p>随手记下，自动归类，随时找到你的每一个灵感</p>
+        </div>
+        <div class="tabs">
+          <button id="tab-login" class="tab active" type="button">登录</button>
+          <button id="tab-register" class="tab" type="button">注册</button>
+        </div>
+        <form id="auth-form">
+          <label>用户名<input id="auth-user" autocomplete="username" placeholder="3–20 位字母数字下划线" /></label>
+          <label>密码<input id="auth-pass" type="password" autocomplete="current-password" placeholder="至少 8 位" /></label>
+          <div id="auth-error" class="error"></div>
+          <button id="auth-submit" class="btn primary" type="submit">登录</button>
+        </form>
+        <p class="hint">演示账号：<code>demo</code> / 密码：<code>Demo@12345</code></p>
+      </div>
+    </div>
+
+    <!-- 主界面 -->
+    <div id="app-view" class="app-wrap hidden">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="logo"><span class="logo-mark">✦</span> IdeaVault</div>
+          <div class="user-area">
+            <span id="whoami" class="whoami"></span>
+            <button id="logout-btn" class="btn ghost" type="button">退出</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="composer">
+          <textarea id="new-content" rows="3" maxlength="500" placeholder="记下一个想法……记下即自动归类 ✦"></textarea>
+          <div class="composer-bar">
+            <span id="classify-preview" class="classify-preview"></span>
+            <button id="add-btn" class="btn primary" type="button">记下灵感</button>
+          </div>
+        </section>
+
+        <section class="toolbar">
+          <input id="search" class="search" placeholder="搜索灵感内容…" />
+          <div class="filters">
+            <select id="filter-category" aria-label="按分类筛选">
+              <option value="">全部分类</option>
+              <option>工作</option><option>学习</option><option>生活</option><option>灵感</option><option>其他</option>
+            </select>
+            <select id="filter-status" aria-label="按状态筛选">
+              <option value="">全部状态</option>
+              <option value="inbox">待整理</option>
+              <option value="done">已完成</option>
+              <option value="archived">已归档</option>
+            </select>
+          </div>
+        </section>
+
+        <div id="idea-list" class="idea-list"></div>
+        <div id="empty" class="empty hidden">还没有灵感，写一条试试吧 ✦</div>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
