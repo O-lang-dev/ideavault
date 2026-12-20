@@ -56,6 +56,16 @@ npm run ci      # lint + test + build 一条龙
 
 > 注意：若平台无持久化磁盘，SQLite 文件在重启后会重置；可改为每次启动重新 seed，或接入平台提供的持久卷 / 数据库。
 
+### 本次实际部署（腾讯云 CloudBase）
+
+- 环境：`incredible-hamster-d8cgi1a6cb3de`（上海，体验版）
+- 服务：`ideavault`（CloudBase Run 容器型，公网访问）
+- 线上地址：`https://ideavault-369253-11-1568137673.sh.run.tcloudbase.com/`
+- 健康检查：`https://ideavault-369253-11-1568137673.sh.run.tcloudbase.com/health`
+- 运行配置：Node.js 22（Dockerfile）、`npm start`、端口 `3000`、0.5 CPU / 1 GB、1–3 实例
+- 环境变量：`SESSION_SECRET`（随机强串）、`SEED_ON_START=true`、`NODE_ENV=production`、`PORT=3000`
+- 说明：容器无持久卷，重启后 SQLite 数据重置并自动重建演示账号
+
 ## CI/CD
 
 `.github/workflows/ci.yml`：
