@@ -5,8 +5,8 @@
 
 ## 在线地址与仓库
 
-- **线上地址**：`待部署后填写`（部署完成后更新，须为本次实际部署的公网地址）
-- **Git 仓库**：`待推送后填写`
+- **线上地址**：`https://ideavault-369253-11-1568137673.sh.run.tcloudbase.com/`
+- **Git 仓库**：`https://github.com/O-lang-dev/ideavault`
 - **演示账号**：`demo` / `Demo@12345`（种子数据含 5 条灵感）
 - **健康检查**：`/health`
 
