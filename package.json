@@ -1,0 +1,25 @@
+{
+  "name": "ideavault",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "灵感速记与智能归类工具 - 效率工具方向综合实训项目",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "lint": "eslint src test scripts",
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build.js",
+    "ci": "npm run lint && npm run test && npm run build"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "eslint": "^9.17.0"
+  }
+}
