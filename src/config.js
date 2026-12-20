@@ -18,5 +18,3 @@ export const config = {
 if (config.isProd && config.sessionSecret.includes("dev-only")) {
   console.warn("[warn] 生产环境请通过 SESSION_SECRET 设置强随机密钥");
 }
-
-const unusedDrillVar = 123;
