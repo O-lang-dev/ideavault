@@ -9,7 +9,6 @@
 - **健康检查**：`https://ideavault-notes.app.workbuddy.host/health?sharecode=PMVCNA3PU2`
 - **Git 仓库**：`https://github.com/O-lang-dev/ideavault`
 - **演示账号**：`demo` / `Demo@12345`（种子数据含 5 条灵感）
-- **健康检查**：`/health`
 
 ## 功能
 
@@ -57,15 +56,12 @@ npm run ci      # lint + test + build 一条龙
 
 > 注意：若平台无持久化磁盘，SQLite 文件在重启后会重置；可改为每次启动重新 seed，或接入平台提供的持久卷 / 数据库。
 
-### 本次实际部署（腾讯云 CloudBase）
+### 本次实际部署（迁移记录）
 
-- 环境：`incredible-hamster-d8cgi1a6cb3de`（上海，体验版）
-- 服务：`ideavault`（CloudBase Run 容器型，公网访问）
-- 线上地址：`https://ideavault-369253-11-1568137673.sh.run.tcloudbase.com/`
-- 健康检查：`https://ideavault-369253-11-1568137673.sh.run.tcloudbase.com/health`
-- 运行配置：Node.js 22（Dockerfile）、`npm start`、端口 `3000`、0.5 CPU / 1 GB、1–3 实例
-- 环境变量：`SESSION_SECRET`（随机强串）、`SEED_ON_START=true`、`NODE_ENV=production`、`PORT=3000`
-- 说明：容器无持久卷，重启后 SQLite 数据重置并自动重建演示账号
+- 初始部署：腾讯云 CloudBase CloudRun（Dockerfile 容器，2026-12-20 实测通过）；2026-12-23 该体验环境到期隔离（503 SERVICE_FORBIDDEN），服务停用。
+- 当前部署：WorkBuddy 应用发布（Node.js 22 单端口 HTTP 服务，HTTPS 公网地址），同一份源码重新部署。
+- 适配：分享链接的 `sharecode` 查询参数由前端自动透传，静态资源与 `/api/*` 均可正常访问；`package-lock.json` 统一使用 npm 官方源，保证任意环境 `npm ci` 可复现。
+- 说明：运行环境无持久卷，重启后 SQLite 数据重置并自动重建演示账号与种子数据。
 
 ## CI/CD
 
