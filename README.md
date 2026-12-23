@@ -5,7 +5,8 @@
 
 ## 在线地址与仓库
 
-- **线上地址**：`https://ideavault-369253-11-1568137673.sh.run.tcloudbase.com/`
+- **线上地址**：`https://ideavault-notes.app.workbuddy.host/?sharecode=PMVCNA3PU2`（原腾讯云 CloudBase 环境到期隔离后迁移，前端自动透传 sharecode 参数）
+- **健康检查**：`https://ideavault-notes.app.workbuddy.host/health?sharecode=PMVCNA3PU2`
 - **Git 仓库**：`https://github.com/O-lang-dev/ideavault`
 - **演示账号**：`demo` / `Demo@12345`（种子数据含 5 条灵感）
 - **健康检查**：`/health`

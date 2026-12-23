@@ -12,7 +12,9 @@ function toast(msg) {
 }
 
 async function api(url, options = {}) {
-  const res = await fetch(url, {
+  // 透传分享链接的查询参数（如 sharecode），保证后端接口可访问
+  const fullUrl = url + (location.search || "");
+  const res = await fetch(fullUrl, {
     credentials: "same-origin",
     headers: { "Content-Type": "application/json", ...(options.headers || {}) },
     ...options,

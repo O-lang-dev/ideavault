@@ -4,7 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>IdeaVault · 灵感速记</title>
-    <link rel="stylesheet" href="/style.css" />
+    <script>
+      // 透传分享链接的查询参数（如 sharecode），保证静态资源可加载
+      const Q = location.search || "";
+      document.write('<link rel="stylesheet" href="/style.css' + Q + '">');
+    </script>
   </head>
   <body>
     <!-- 登录/注册 -->
@@ -72,6 +76,6 @@
     </div>
 
     <div id="toast" class="toast hidden"></div>
-    <script src="/app.js"></script>
+    <script>document.write('<script src="/app.js' + Q + '"><\/script>');</script>
   </body>
 </html>

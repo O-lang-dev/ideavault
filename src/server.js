@@ -8,7 +8,7 @@ if (config.seedOnStart) {
 }
 
 const app = createApp();
-app.listen(config.port, () => {
+app.listen(config.port, "0.0.0.0", () => {
   console.log(`IdeaVault 已启动: http://localhost:${config.port}`);
   console.log(`健康检查: http://localhost:${config.port}/health`);
 });
